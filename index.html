@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Jarvis, ton assistant personnel.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Jarvis</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">J</div><div><h1>JARVIS</h1><p>ASSISTANT PERSONNEL</p></div></div>
+      <span class="status"><i></i> Interface active</span>
+    </header>
+
+    <section class="hero">
+      <div class="orb-wrap"><div class="orb"><div class="orb-core"></div></div></div>
+      <p class="eyebrow">SYSTÈME PERSONNEL</p>
+      <h2>Bonjour.</h2>
+      <p class="sub">Je suis Jarvis. Comment puis-je t'aider ?</p>
+      <span class="mode">MODE DÉMO · IA NON CONNECTÉE</span>
+    </section>
+
+    <section class="chat" aria-label="Conversation">
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message assistant"><span class="sender">JARVIS</span><p>Bienvenue. Mon interface est prête. La connexion à l'intelligence artificielle sera ajoutée à la prochaine étape.</p></div>
+      </div>
+    </section>
+
+    <div class="suggestions">
+      <button class="suggestion" data-prompt="Présente-toi">Qui es-tu ?</button>
+      <button class="suggestion" data-prompt="Quelles fonctions pourras-tu avoir ?">Tes fonctions</button>
+    </div>
+
+    <form id="chat-form" class="composer">
+      <input id="prompt" autocomplete="off" placeholder="Écris à Jarvis…" aria-label="Ton message">
+      <button class="icon-btn mic" id="mic" type="button" aria-label="Dicter un message">🎙</button>
+      <button class="send" type="submit" aria-label="Envoyer">➤</button>
+    </form>
+    <p id="notice" class="notice">Prototype local : tes messages restent sur cet appareil.</p>
+    <footer>JARVIS <span>•</span> VERSION 0.1</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

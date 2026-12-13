@@ -1,0 +1,10 @@
+{
+  "name": "Jarvis - Assistant personnel",
+  "short_name": "Jarvis",
+  "description": "Interface mobile de ton assistant personnel",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "icons": [{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
