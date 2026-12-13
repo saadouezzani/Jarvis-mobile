@@ -36,6 +36,19 @@
       <button class="suggestion" data-prompt="Quelles fonctions pourras-tu avoir ?">Tes fonctions</button>
     </div>
 
+    <section class="device-tools" aria-label="Fonctions Android">
+      <div class="device-tools-heading">
+        <h3>Mon téléphone</h3>
+        <button id="voice-toggle" class="tool-button" type="button" aria-pressed="true">Voix : activée</button>
+      </div>
+      <div class="device-actions">
+        <button id="apps-button" class="tool-button" type="button">Ouvrir une application</button>
+        <button id="notification-settings" class="tool-button" type="button">Autoriser les notifications</button>
+        <button id="notifications-button" class="tool-button" type="button">Afficher mes notifications</button>
+      </div>
+      <div id="device-results" class="device-results" aria-live="polite"></div>
+    </section>
+
     <form id="chat-form" class="composer">
       <input id="prompt" autocomplete="off" placeholder="Écris à Jarvis…" aria-label="Ton message">
       <button class="icon-btn mic" id="mic" type="button" aria-label="Dicter un message">🎙</button>
