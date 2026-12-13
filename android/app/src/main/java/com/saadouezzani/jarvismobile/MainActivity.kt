@@ -2,6 +2,7 @@ package com.saadouezzani.jarvismobile
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -38,6 +39,47 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             loadUrl("file:///android_asset/www/index.html")
         }
         setContentView(webView)
+        showFirstRunPermissions()
+    }
+
+    private fun showFirstRunPermissions() {
+        val preferences = getSharedPreferences(PREFERENCES, MODE_PRIVATE)
+        if (preferences.getBoolean(PERMISSIONS_INTRO_SHOWN, false)) return
+
+        preferences.edit().putBoolean(PERMISSIONS_INTRO_SHOWN, true).apply()
+        AlertDialog.Builder(this)
+            .setTitle("Autorisations Jarvis")
+            .setMessage(
+                "Pour la dictée, Android peut demander l’accès au microphone. " +
+                    "Pour afficher tes notifications, Android exige une activation séparée dans ses paramètres. " +
+                    "Tu peux refuser ou modifier ces accès à tout moment."
+            )
+            .setNegativeButton("Plus tard", null)
+            .setPositiveButton("Continuer") { _, _ ->
+                if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                    showNotificationAccessPrompt()
+                } else {
+                    requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQUEST_AUDIO_SETUP)
+                }
+            }
+            .show()
+    }
+
+    private fun showNotificationAccessPrompt() {
+        if (isNotificationAccessEnabled()) return
+        AlertDialog.Builder(this)
+            .setTitle("Accès aux notifications")
+            .setMessage(
+                "Pour les afficher dans Jarvis, Android doit t’envoyer dans ses paramètres afin que tu actives cet accès. " +
+                    "Jarvis ne lira les notifications que lorsque tu le demanderas."
+            )
+            .setNegativeButton("Pas maintenant", null)
+            .setPositiveButton("Ouvrir les paramètres") { _, _ -> openNotificationSettings() }
+            .show()
+    }
+
+    private fun openNotificationSettings() {
+        startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
     }
 
     override fun onInit(status: Int) {
@@ -51,11 +93,19 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == REQUEST_AUDIO) {
+        if (requestCode == REQUEST_AUDIO || requestCode == REQUEST_AUDIO_SETUP) {
             if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
-                startSpeechRecognition()
+                if (requestCode == REQUEST_AUDIO) {
+                    startSpeechRecognition()
+                } else {
+                    showNotificationAccessPrompt()
+                }
             } else {
-                sendSpeechError("Autorise le microphone dans Android pour utiliser la dictée.")
+                if (requestCode == REQUEST_AUDIO) {
+                    sendSpeechError("Autorise le microphone dans Android pour utiliser la dictée.")
+                } else {
+                    showNotificationAccessPrompt()
+                }
             }
         }
     }
@@ -160,7 +210,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         @JavascriptInterface
         fun openNotificationSettings() {
             runOnUiThread {
-                startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                this@MainActivity.openNotificationSettings()
             }
         }
 
@@ -193,6 +243,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     companion object {
         private const val REQUEST_AUDIO = 10
         private const val REQUEST_SPEECH = 11
+        private const val REQUEST_AUDIO_SETUP = 12
         private const val MAX_SPEECH_LENGTH = 500
+        private const val PREFERENCES = "jarvis_preferences"
+        private const val PERMISSIONS_INTRO_SHOWN = "permissions_intro_shown"
     }
 }

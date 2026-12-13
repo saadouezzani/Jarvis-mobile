@@ -24,10 +24,10 @@ POUR CONSTRUIRE L'APPLICATION ANDROID
 2. Laisser Gradle synchroniser le projet, puis construire la variante debug.
 3. Exécuter `cd android && ./gradlew :app:assembleDebug`, puis installer
    android/app/build/outputs/apk/debug/app-debug.apk sur le téléphone.
-4. Autoriser le microphone au premier appui sur le bouton de dictée.
-5. Pour les notifications, utiliser « Autoriser les notifications », puis activer
-   Jarvis dans l'écran système. Les notifications ne sont affichées qu'après
-   appui sur « Afficher mes notifications ».
+4. Au premier lancement, choisir « Continuer » pour afficher la demande Android
+   d’accès au microphone, puis l’écran système pour activer l’accès aux notifications.
+   Ces autorisations peuvent aussi être refusées ou reportées.
+5. Les notifications ne sont affichées qu’après appui sur « Afficher mes notifications ».
 
 La liste des applications sert uniquement à ouvrir une application choisie.
 Jarvis ne lit pas le contenu des autres applications et n'utilise pas de service
